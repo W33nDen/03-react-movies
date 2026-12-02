@@ -25,14 +25,14 @@ describe('fetchMovies', () => {
     get.mockReset();
   });
 
-  test('configures TMDB auth and returns typed search results', async () => {
+  test('requests the server endpoint and returns typed search results', async () => {
     get.mockResolvedValue({ data: { results: [movie] } });
     const signal = new AbortController().signal;
 
     await expect(fetchMovies({ query: 'dune', signal })).resolves.toEqual([
       movie,
     ]);
-    expect(get).toHaveBeenCalledWith('/search/movie', {
+    expect(get).toHaveBeenCalledWith('/api/movies', {
       params: { query: 'dune' },
       signal,
     });

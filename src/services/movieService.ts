@@ -9,16 +9,13 @@ export interface FetchMoviesParams {
   signal?: AbortSignal;
 }
 
-const api = axios.create({
-  baseURL: 'https://api.themoviedb.org/3',
-  headers: { Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}` },
-});
+const api = axios.create();
 
 export async function fetchMovies({
   query,
   signal,
 }: FetchMoviesParams): Promise<Movie[]> {
-  const { data } = await api.get<MovieSearchResponse>('/search/movie', {
+  const { data } = await api.get<MovieSearchResponse>('/api/movies', {
     params: { query },
     signal,
   });
